@@ -13,7 +13,7 @@
 
 [版本说明](https://github.com/Christanding/Eigenode-SSH-VASP/releases/tag/v0.7.1)　·　[安装与连接](#安装与连接)　·　[反馈问题](https://github.com/Christanding/Eigenode-SSH-VASP/issues)
 
-https://github.com/user-attachments/assets/f5583f81-02f2-428a-80c9-3e201ce132fd
+https://github.com/user-attachments/assets/c703a7a7-fb23-4289-b78b-cb90b077a4c9
 
 ## 从提交到收敛
 
