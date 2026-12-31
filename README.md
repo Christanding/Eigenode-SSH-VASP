@@ -1,0 +1,45 @@
+<p align="center">
+  <img src="media/Eigenode.png" width="92" alt="Eigenode">
+</p>
+<h1 align="center">Eigenode</h1>
+<p align="center"><strong>SSH · Slurm · VASP</strong>　/　iPhone &amp; Android</p>
+
+在手机上连接并行云 BSCC-T6，提交 VASP 计算、跟踪任务，查看每个离子步的收敛情况。手边有一份 CIF 或 POSCAR，也可以直接打开，转动晶胞、量键长和键角。
+
+| 平台 | 系统要求 | 下载 0.7.1 |
+| :--- | :--- | :--- |
+| iPhone | iOS 17 及以上 | [下载 IPA](https://github.com/Christanding/Eigenode-SSH-VASP/releases/download/v0.7.1/Eigenode-0.7.1.ipa) · 需自行签名 |
+| Android | Android 9 及以上 | [下载 APK](https://github.com/Christanding/Eigenode-SSH-VASP/releases/download/v0.7.1/Eigenode-0.7.1.apk) · 已签名 |
+
+[版本说明](https://github.com/Christanding/Eigenode-SSH-VASP/releases/tag/v0.7.1)　·　[安装与连接](#安装与连接)　·　[反馈问题](https://github.com/Christanding/Eigenode-SSH-VASP/issues)
+
+https://github.com/user-attachments/assets/09df52de-0149-4b67-8d82-dc1e3ff3b669
+
+## 从提交到收敛
+
+**准备输入文件**　进入计算目录，点「＋」从模板新建 `INCAR`、`KPOINTS` 和提交脚本。可以先在手机上改参数、检查输入，再保存到超算。
+
+**在当前目录提交**　从文件页打开终端，输入 `sbatch` 和一个空格，选中目录里的脚本，按回车提交。多个计算目录可以各开一个会话，分别命名。
+
+**查任务去向**　在「任务」里看排队原因和运行时间。任务离开队列后，按名称、编号或工作目录搜索历史记录。默认显示最近 3 天，可在设置里改为 1 至 30 天。
+
+**看弛豫过程**　打开 `OSZICAR`，对照总能和从 `OUTCAR` 读取的最大原子力。点选曲线上的任意离子步，下方就能看到这一步的电子自洽过程。
+
+**比较结构**　把 `POSCAR` 和 `CONTCAR` 加到「结构」，切换查看弛豫前后的原子位置。双击原子聚焦，选两个原子测距离，选三个测键角。调整配色和视角后可导出 PNG。
+
+## 安装与连接
+
+- **iPhone**　下载 IPA，用自己的签名工具签名并安装。更新时沿用原签名团队和应用标识，直接覆盖安装。
+- **Android**　下载 APK，在手机的文件管理器里打开。已有旧版时选择「更新」。
+
+### 首次连接 BSCC-T6
+
+1. 在手机的「连接教程」里点「复制公钥」，将以 `ssh-ed25519` 开头的整行公钥传到电脑。
+2. 在电脑的并行云客户端打开「控制台 → 资源管理 → 快捷功能 → SSH 直连管理」。点「创建密码/公钥」，选择「公钥」，填入设备名，粘贴并保存。
+3. 回到手机，输入超算用户名中 `@` 前面的部分，点「公钥登录」。
+
+每台设备单独生成密钥。换手机时，按上面的步骤登记新设备的公钥。
+
+### 离线查看结构
+
+在「结构」页点「＋」，从本机选择 `.cif`、`.vasp`、`POSCAR` 或 `CONTCAR`。本地文件无需登录即可查看。
