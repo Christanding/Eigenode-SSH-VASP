@@ -8,7 +8,7 @@
 
 | 平台 | 系统要求 | 下载 0.7.1 |
 | :--- | :--- | :--- |
-| iPhone | iOS 17 及以上 | [下载 IPA](https://github.com/Christanding/Eigenode-SSH-VASP/releases/download/v0.7.1/Eigenode-0.7.1.ipa) · 需自行签名 |
+| iPhone | iOS 17 及以上 | [下载 IPA](https://github.com/Christanding/Eigenode-SSH-VASP/releases/download/v0.7.1/Eigenode-0.7.1.ipa) · 自行签名，免费账户每 7 天续签 |
 | Android | Android 9 及以上 | [下载 APK](https://github.com/Christanding/Eigenode-SSH-VASP/releases/download/v0.7.1/Eigenode-0.7.1.apk) · 已签名 |
 
 [版本说明](https://github.com/Christanding/Eigenode-SSH-VASP/releases/tag/v0.7.1)　·　[安装与连接](#安装与连接)　·　[反馈问题](https://github.com/Christanding/Eigenode-SSH-VASP/issues)
@@ -17,7 +17,7 @@ https://github.com/user-attachments/assets/09df52de-0149-4b67-8d82-dc1e3ff3b669
 
 ## 从提交到收敛
 
-**准备输入文件**　进入计算目录，点「＋」从模板新建 `INCAR`、`KPOINTS` 和提交脚本。可以先在手机上改参数、检查输入，再保存到超算。
+**准备输入文件**　通过 SFTP 进入计算目录，点「＋」从模板新建 `INCAR`、`KPOINTS` 和提交脚本。可以先在手机上改参数、检查输入，再保存到超算。
 
 **在当前目录提交**　从文件页打开终端，输入 `sbatch` 和一个空格，选中目录里的脚本，按回车提交。多个计算目录可以各开一个会话，分别命名。
 
@@ -29,7 +29,7 @@ https://github.com/user-attachments/assets/09df52de-0149-4b67-8d82-dc1e3ff3b669
 
 ## 安装与连接
 
-- **iPhone**　下载 IPA，用自己的签名工具签名并安装。更新时沿用原签名团队和应用标识，直接覆盖安装。
+- **iPhone**　下载 IPA，用签名工具签名并安装。用免费 Apple 账户签名时，[有效期为 7 天](https://developer.apple.com/help/account/basics/about-your-developer-account)。建议第 6 天续签。续签或更新时，沿用原签名团队和应用标识，直接覆盖安装。请保留原应用和数据，以便继续使用本机 SSH 密钥。
 - **Android**　下载 APK，在手机的文件管理器里打开。已有旧版时选择「更新」。
 
 ### 首次连接 BSCC-T6
