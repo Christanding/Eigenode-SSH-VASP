@@ -4,7 +4,7 @@
 <h1 align="center">Eigenode</h1>
 <p align="center"><strong>SSH · Slurm · VASP</strong>　/　iPhone &amp; Android</p>
 
-在手机上连接并行云 BSCC-T6，提交 VASP 计算、跟踪任务，查看每个离子步的收敛情况。手边有一份 CIF 或 POSCAR，也可以直接打开，转动晶胞、量键长和键角。
+用手机通过 SSH 连接计算集群，提交 VASP 作业、查看 Slurm 队列，跟踪结构弛豫和电子自洽过程。也可以直接打开本机的 CIF 或 POSCAR，旋转晶胞、测量键长和键角。
 
 | 平台 | 系统要求 | 下载 0.7.1 |
 | :--- | :--- | :--- |
@@ -13,11 +13,11 @@
 
 [版本说明](https://github.com/Christanding/Eigenode-SSH-VASP/releases/tag/v0.7.1)　·　[安装与连接](#安装与连接)　·　[反馈问题](https://github.com/Christanding/Eigenode-SSH-VASP/issues)
 
-https://github.com/user-attachments/assets/09df52de-0149-4b67-8d82-dc1e3ff3b669
+https://github.com/user-attachments/assets/f5583f81-02f2-428a-80c9-3e201ce132fd
 
 ## 从提交到收敛
 
-**准备输入文件**　通过 SFTP 进入计算目录，点「＋」从模板新建 `INCAR`、`KPOINTS` 和提交脚本。可以先在手机上改参数、检查输入，再保存到超算。
+**准备输入文件**　通过 SFTP 进入计算目录，点「＋」从模板新建 `INCAR`、`KPOINTS` 和提交脚本。可以先在手机上改参数、检查输入，再保存到计算集群。
 
 **在当前目录提交**　从文件页打开终端，输入 `sbatch` 和一个空格，选中目录里的脚本，按回车提交。多个计算目录可以各开一个会话，分别命名。
 
@@ -32,11 +32,13 @@ https://github.com/user-attachments/assets/09df52de-0149-4b67-8d82-dc1e3ff3b669
 - **iPhone**　下载 IPA，用签名工具签名并安装。用免费 Apple 账户签名时，[有效期为 7 天](https://developer.apple.com/help/account/basics/about-your-developer-account)。建议第 6 天续签。续签或更新时，沿用原签名团队和应用标识，直接覆盖安装。请保留原应用和数据，以便继续使用本机 SSH 密钥。
 - **Android**　下载 APK，在手机的文件管理器里打开。已有旧版时选择「更新」。
 
-### 首次连接 BSCC-T6
+### 首次连接计算集群
+
+0.7.1 通过预设的 SSH 网关连接计算集群。登录前，请确认你的集群账号可通过该网关访问。
 
 1. 在手机的「连接教程」里点「复制公钥」，将以 `ssh-ed25519` 开头的整行公钥传到电脑。
-2. 在电脑的并行云客户端打开「控制台 → 资源管理 → 快捷功能 → SSH 直连管理」。点「创建密码/公钥」，选择「公钥」，填入设备名，粘贴并保存。
-3. 回到手机，输入超算用户名中 `@` 前面的部分，点「公钥登录」。
+2. 在电脑上打开计算集群的账号管理页面，找到 SSH 公钥设置，填入设备名，粘贴公钥并保存。
+3. 回到手机，在「超算用户名」中填写登录名里 `@` 前面的部分，点「公钥登录」。
 
 每台设备单独生成密钥。换手机时，按上面的步骤登记新设备的公钥。
 
